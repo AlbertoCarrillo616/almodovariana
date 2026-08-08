@@ -26,8 +26,14 @@ export function LetterScene({
   }, [open])
 
   return (
-    <section className="film-grain relative overflow-hidden bg-[var(--color-almo-blue)] px-safe py-20 text-[var(--color-almo-cream)] md:py-28">
-      <div className="mx-auto flex max-w-2xl flex-col items-center gap-8">
+    <section className="film-grain relative min-h-screen-safe overflow-hidden bg-[var(--color-almo-blue)] px-safe py-20 text-[var(--color-almo-cream)] md:py-28">
+      <motion.div
+        aria-hidden="true"
+        initial={false}
+        animate={{ opacity: open ? 0.48 : 0 }}
+        className="pointer-events-none absolute inset-0 bg-[var(--color-almo-ink)]"
+      />
+      <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center gap-8">
         <span className="letter-spacing-cine font-sans text-[10px] uppercase text-[var(--color-almo-cream)]/70">
           {carta.acto}
         </span>
@@ -100,7 +106,7 @@ export function LetterScene({
                 {/* Sello central */}
                 {!open && (
                   <div className="absolute left-1/2 top-[42%] z-30 flex size-12 -translate-x-1/2 items-center justify-center rounded-full bg-[var(--color-almo-red)] font-display text-sm italic text-[var(--color-almo-cream)] shadow-lg">
-                    L
+                    ♥
                   </div>
                 )}
 
@@ -109,6 +115,11 @@ export function LetterScene({
                   className="absolute inset-x-0 bottom-0 z-10 h-[62%] rounded-b-md bg-[var(--color-almo-cream)]"
                   style={{ clipPath: "polygon(0 38%, 50% 0, 100% 38%, 100% 100%, 0 100%)" }}
                 />
+                {!open && (
+                  <span className="absolute inset-x-8 bottom-5 z-20 text-center font-sans text-[9px] font-600 uppercase tracking-[0.22em] text-[var(--color-almo-ink)]/65">
+                    {carta.sobre}
+                  </span>
+                )}
               </motion.button>
 
               {!open && (
@@ -128,7 +139,7 @@ export function LetterScene({
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full rounded-md bg-[var(--color-almo-cream)] p-7 text-[var(--color-almo-ink)] shadow-2xl md:p-11"
+              className="paper-texture relative w-full bg-[var(--color-almo-cream)] p-7 text-[var(--color-almo-ink)] shadow-2xl md:p-11"
             >
               <div className="mb-6 flex items-center justify-center gap-3 font-sans text-[10px] uppercase tracking-[0.25em] text-[var(--color-almo-red)]">
                 <span className="h-px w-8 bg-[var(--color-almo-red)]/50" />
