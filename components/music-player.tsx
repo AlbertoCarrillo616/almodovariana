@@ -1,117 +1,94 @@
 "use client"
 
-import { useEffect, useRef } from "react"
-import { AnimatePresence, motion } from "framer-motion"
-import { Pause, Play } from "lucide-react"
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react"
+import { motion } from "framer-motion"
 import { content } from "@/lib/content"
 
-export function MusicPlayer({
-  active,
-  onToggle,
-}: {
-  active: boolean
-  onToggle: () => void
-}) {
-  const { titulo, artista, youtubeId } = content.cancion
-  const iframeRef = useRef<HTMLIFrameElement>(null)
-  const startedRef = useRef(false)
+export type MusicPlayerHandle = {
+  playFromGesture: () => Promise<void>
+}
 
-  // Envia comandos al reproductor de YouTube via postMessage (IFrame API).
-  const command = (func: "playVideo" | "pauseVideo") => {
-    iframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify({ event: "command", func, args: [] }),
-      "*",
-    )
+export const MusicPlayer = forwardRef<MusicPlayerHandle>(function MusicPlayer(_, ref) {
+  const { titulo, artista, archivo, volumen } = content.cancion
+  const audioRef = useRef<HTMLAudioElement>(null)
+  const [playing, setPlaying] = useState(false)
+  const [needsManualStart, setNeedsManualStart] = useState(false)
+
+  const play = async () => {
+    const audio = audioRef.current
+    if (!audio) return
+
+    try {
+      audio.volume = volumen
+      await audio.play()
+      setNeedsManualStart(false)
+    } catch {
+      setPlaying(false)
+      setNeedsManualStart(true)
+    }
   }
 
-  // Play / pausa reales sobre el mismo iframe (sin recargar la cancion).
+  useImperativeHandle(ref, () => ({ playFromGesture: play }))
+
   useEffect(() => {
-    if (active) startedRef.current = true
-    if (!startedRef.current) return
-    // Pequeño margen para que el iframe termine de cargar la primera vez.
-    const t = setTimeout(() => command(active ? "playVideo" : "pauseVideo"), 250)
-    return () => clearTimeout(t)
-  }, [active])
+    const audio = audioRef.current
+    if (!audio) return
+
+    const handlePlay = () => setPlaying(true)
+    const handlePause = () => setPlaying(false)
+    audio.addEventListener("play", handlePlay)
+    audio.addEventListener("pause", handlePause)
+
+    return () => {
+      audio.removeEventListener("play", handlePlay)
+      audio.removeEventListener("pause", handlePause)
+    }
+  }, [])
+
+  const toggle = () => {
+    const audio = audioRef.current
+    if (!audio) return
+    if (audio.paused) void play()
+    else audio.pause()
+  }
 
   return (
     <>
-      {/* Reproductor de YouTube: se monta al primer gesto del usuario
-          (pulsar "Entrar a la pelicula" o abrir la carta). Se mantiene con
-          tamaño real pero fuera de vista para que el navegador permita el
-          autoplay con sonido (los iframes de tamaño 0 son bloqueados). */}
-      {(active || startedRef.current) && (
-        <div
-          aria-hidden="true"
-          style={{
-            position: "fixed",
-            bottom: 0,
-            left: 0,
-            width: 1,
-            height: 1,
-            overflow: "hidden",
-            opacity: 0,
-            pointerEvents: "none",
-          }}
-        >
-          <iframe
-            ref={iframeRef}
-            title={`${titulo} - ${artista}`}
-            width={320}
-            height={180}
-            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?enablejsapi=1&autoplay=1&loop=1&playlist=${youtubeId}&rel=0&playsinline=1&controls=0`}
-            allow="autoplay; encrypted-media"
-          />
-        </div>
-      )}
+      <audio
+        ref={audioRef}
+        src={archivo}
+        preload="metadata"
+        loop
+        playsInline
+        aria-label={`${titulo}, ${artista}`}
+      />
 
-      {/* Control sutil, integrado en la esquina */}
-      <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-50 flex justify-center px-safe pb-safe">
+      <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-50 flex justify-end px-safe pb-safe">
         <motion.button
-          onClick={onToggle}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2, duration: 0.6 }}
-          whileHover={{ y: -2 }}
+          type="button"
+          onClick={toggle}
+          initial={{ opacity: 0, x: 12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 1, duration: 0.55 }}
           whileTap={{ scale: 0.97 }}
-          aria-label={active ? "Pausar la banda sonora" : "Reproducir la banda sonora"}
-          className="pointer-events-auto mb-3 flex items-center gap-3 rounded-full border border-[var(--color-almo-cream)]/20 bg-[var(--color-almo-ink)]/70 px-4 py-2.5 text-[var(--color-almo-cream)] shadow-lg backdrop-blur-md"
+          aria-pressed={playing}
+          aria-label={playing ? "Apagar la banda sonora" : "Encender la banda sonora"}
+          className="pointer-events-auto mb-2 flex min-h-11 items-center gap-2 border-b border-[var(--color-almo-cream)]/45 bg-[var(--color-almo-ink)]/80 px-3 py-2 font-sans text-[10px] font-600 uppercase tracking-[0.2em] text-[var(--color-almo-cream)] shadow-lg backdrop-blur-md"
         >
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--color-almo-red)]">
-            {active ? (
-              <Pause className="size-3.5 fill-current" />
-            ) : (
-              <Play className="size-3.5 translate-x-px fill-current" />
-            )}
+          <span aria-hidden="true" className="text-[var(--color-almo-yellow)]">
+            {playing ? "♫" : "♪"}
           </span>
-
-          {/* Barras animadas + titulo */}
-          <span className="flex items-center gap-2">
-            <span className="flex items-end gap-0.5" aria-hidden="true">
-              {[0, 1, 2, 3].map((i) => (
-                <motion.span
-                  key={i}
-                  className="w-0.5 rounded-full bg-[var(--color-almo-yellow)]"
-                  animate={active ? { height: [4, 12, 6, 14, 4] } : { height: 4 }}
-                  transition={
-                    active
-                      ? {
-                          duration: 0.9,
-                          repeat: Number.POSITIVE_INFINITY,
-                          delay: i * 0.12,
-                        }
-                      : { duration: 0.2 }
-                  }
-                />
-              ))}
-            </span>
-            <AnimatePresence>
-              <motion.span className="max-w-[38vw] truncate font-sans text-xs tracking-wide">
-                {active ? titulo : "Poner música"}
-              </motion.span>
-            </AnimatePresence>
-          </span>
+          Sonido: {playing ? "on" : "off"}
         </motion.button>
       </div>
+
+      {needsManualStart && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 flex justify-center px-5 text-center">
+          <p className="max-w-xs bg-[var(--color-almo-cream)] px-4 py-2 font-sans text-xs text-[var(--color-almo-ink)] shadow-xl">
+            El navegador pausó la música. Toca “Sonido: off” para iniciarla.
+          </p>
+        </div>
+      )}
     </>
   )
-}
+})

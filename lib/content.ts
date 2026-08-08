@@ -9,15 +9,16 @@ export const content = {
   // --- HERO / PORTADA (primer pantallazo, estilo cartel de cine) ---
   hero: {
     etiqueta: "Una película hecha con amor",
-    tituloLinea1: "Feliz cumpleaños",
-    tituloLinea2: "a la mejor mujer",
+    tituloLinea1: "Feliz",
+    tituloLinea2: "Cumpleaños",
+    dedicatoria: "A la mejor mujer",
     subtitulo: "Una historia sobre una mujer extraordinaria.",
     boton: "Entrar a la película",
   },
 
   // --- ACTO I: EL DIRECTOR ---
   director: {
-    acto: "Acto I",
+    acto: "Acto I — La carta",
     caption: "Pedro — El director",
     // Lo que dice el director invitando a abrir la carta:
     invitacion: "Cariño... hay una carta para ti. Yo que tú la abriría.",
@@ -26,18 +27,21 @@ export const content = {
 
   // --- ACTO II: LA CARTA (el corazón emocional de la experiencia) ---
   carta: {
-    acto: "Acto II",
+    acto: "Acto II — Un pequeño detalle",
     // Texto del sobre cerrado:
     sobre: "Para la mejor mujer",
     // Encabezado dentro de la carta:
-    saludo: "Feliz cumpleaños",
+    saludo: "¡Feliz cumpleaños!",
     // Párrafos del mensaje (agrega o quita los que quieras):
     parrafos: [
-      "Qué alegría celebrar otro año teniéndote con nosotros y acompañándonos en nuestras vidas. Eres una persona tan completa, capaz de abarcarlo todo: desde chef profesional hasta médica, de abogada con maestría a experta en las artes; pero, por encima de todo, eres una gran madre y una gran esposa.",
-      "Agradecemos profundamente que estés en nuestras vidas y deseamos que sigas con nosotros muchos, muchos años más. Sabemos que no existe un regalo capaz de expresar por completo todo el amor que te tenemos, pero al menos queríamos tener un detalle contigo y recordarte lo importante que eres para nosotros.",
-      "Gracias por tu amor, tu entrega, tu ejemplo y por todo lo que representas en nuestra familia. Hoy celebramos tu vida, todo lo que eres y todo lo que significas para nosotros.",
+      "Qué alegría celebrar otro año teniéndote con nosotros y acompañándonos en nuestras vidas.",
+      "Eres una persona tan completa, capaz de abarcarlo todo: desde chef profesional hasta médica, de abogada con maestría a experta en las artes; pero, por encima de todo, eres una gran madre y una gran esposa.",
+      "Agradecemos profundamente que estés en nuestras vidas y deseamos que sigas con nosotros muchos, muchos años más.",
+      "Sabemos que no existe un regalo capaz de expresar por completo todo el amor que te tenemos, pero al menos queríamos tener un detalle contigo y recordarte lo importante que eres para nosotros.",
+      "Gracias por tu amor, tu entrega, tu ejemplo y por todo lo que representas en nuestra familia.",
+      "Hoy celebramos tu vida, todo lo que eres y todo lo que significas para nosotros.",
     ],
-    despedida: "Te amamos",
+    despedida: "Te amamos ❤️",
     posdata: "P.D. Todavía no termina la película...",
     boton: "Descubrir tu regalo",
   },
@@ -82,13 +86,12 @@ export const content = {
     "Maison Francis Kurkdjian",
   ],
 
-  // --- BANDA SONORA (tema del universo de Almodóvar) ---
-  //  Para cambiar la canción: abre el video de YouTube que quieras,
-  //  copia el código después de "watch?v=" y pégalo en youtubeId.
-  //  Ej: youtube.com/watch?v=ABC123  ->  youtubeId: "ABC123"
+  // --- BANDA SONORA ---
+  // Sustituye el MP3 dentro de public/audio y actualiza esta ruta si hace falta.
   cancion: {
-    titulo: "Volver",
-    artista: "Estrella Morente — película «Volver» de Almodóvar",
-    youtubeId: "aH5NAml-NIU",
+    titulo: "Odeon",
+    artista: "Guitarra clásica",
+    archivo: "/audio/Odeon.mp3",
+    volumen: 0.48,
   },
 }

@@ -17,9 +17,9 @@ const dmSerif = DM_Serif_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'Una pelicula hecha con amor',
+  title: 'Una película hecha con amor',
   description:
-    'Feliz cumpleanos a la mejor mujer. Una experiencia cinematografica inspirada en el universo de Pedro Almodovar.',
+    'Feliz cumpleaños a la mejor mujer. Una experiencia cinematográfica hecha con amor.',
   generator: 'v0.app',
 }
 

@@ -173,9 +173,15 @@
   body {
     @apply bg-background text-foreground;
     overflow-x: hidden;
+    min-width: 320px;
   }
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -206,6 +212,18 @@
     background-image: radial-gradient(currentColor 0.5px, transparent 0.5px);
     background-size: 4px 4px;
     mix-blend-mode: overlay;
+  }
+  .paper-texture::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    background-image:
+      radial-gradient(circle at 18% 24%, rgb(92 54 27 / 18%) 0 0.6px, transparent 0.8px),
+      radial-gradient(circle at 72% 68%, rgb(92 54 27 / 12%) 0 0.7px, transparent 0.9px);
+    background-size: 13px 13px, 17px 17px;
+    mix-blend-mode: multiply;
   }
   .letter-spacing-cine {
     letter-spacing: 0.35em;
@@ -265,5 +283,8 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }

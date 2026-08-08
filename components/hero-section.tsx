@@ -8,21 +8,20 @@ export function HeroSection({ onStart }: { onStart: () => void }) {
   const { hero } = content
 
   return (
-    <section className="film-grain relative flex min-h-screen-safe flex-col items-center justify-center overflow-hidden bg-[var(--color-almo-red)] px-safe pt-safe pb-safe text-[var(--color-almo-cream)]">
-      {/* Campos de color cinematograficos, suaves (no comic) */}
-      <div className="pointer-events-none absolute -left-24 -top-24 h-[42vmin] w-[42vmin] rounded-full bg-[var(--color-almo-pink)] opacity-70 blur-[2px]" />
-      <div className="pointer-events-none absolute -bottom-28 -right-20 h-[46vmin] w-[46vmin] rounded-full bg-[var(--color-almo-blue)] opacity-70 blur-[2px]" />
-      <div className="pointer-events-none absolute right-[12%] top-[14%] h-[14vmin] w-[14vmin] rounded-full bg-[var(--color-almo-yellow)] opacity-80" />
+    <section className="film-grain relative flex min-h-screen-safe flex-col justify-center overflow-hidden bg-[var(--color-almo-red)] px-safe pt-safe pb-safe text-[var(--color-almo-cream)]">
+      <div className="pointer-events-none absolute -left-[18vmin] top-[8%] h-[48vmin] w-[48vmin] rounded-full bg-[var(--color-almo-pink)] opacity-75" />
+      <div className="pointer-events-none absolute -bottom-[16vmin] -right-[12vmin] h-[55vmin] w-[55vmin] rounded-full bg-[var(--color-almo-blue)] opacity-90" />
+      <div className="pointer-events-none absolute right-[7%] top-[9%] h-[12vmin] w-[12vmin] min-w-16 rounded-full bg-[var(--color-almo-yellow)]" />
 
       {/* Marco tipo cartel */}
       <div className="pointer-events-none absolute inset-3 rounded-[2px] border border-[var(--color-almo-cream)]/35 md:inset-6" />
 
-      <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-5 md:grid-cols-[1fr_auto] md:items-end md:gap-10">
         <motion.span
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="letter-spacing-cine font-sans text-[10px] font-500 uppercase text-[var(--color-almo-yellow)] sm:text-xs"
+          className="letter-spacing-cine font-sans text-[9px] font-500 uppercase text-[var(--color-almo-yellow)] sm:text-xs md:col-span-2"
         >
           {hero.etiqueta}
         </motion.span>
@@ -34,14 +33,14 @@ export function HeroSection({ onStart }: { onStart: () => void }) {
             hidden: {},
             show: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
           }}
-          className="font-display leading-[0.92]"
+          className="font-display uppercase leading-[0.77] tracking-[-0.055em]"
         >
           <motion.span
             variants={{
               hidden: { opacity: 0, y: 26 },
               show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
             }}
-            className="block text-balance text-4xl uppercase tracking-tight sm:text-6xl md:text-7xl"
+            className="block text-[clamp(4.6rem,18vw,11rem)]"
           >
             {hero.tituloLinea1}
           </motion.span>
@@ -50,38 +49,39 @@ export function HeroSection({ onStart }: { onStart: () => void }) {
               hidden: { opacity: 0, y: 26 },
               show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
             }}
-            className="mt-1 block text-balance text-5xl italic text-[var(--color-almo-yellow)] sm:text-7xl md:text-8xl"
+            className="block text-[clamp(2.65rem,11.8vw,6rem)] italic text-[var(--color-almo-yellow)] md:text-[clamp(5rem,15.8vw,10rem)]"
           >
             {hero.tituloLinea2}
           </motion.span>
         </motion.h1>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.7, duration: 0.9 }}
-          className="max-w-md text-pretty font-sans text-base font-300 leading-relaxed text-[var(--color-almo-cream)]/90 sm:text-lg"
-        >
-          {hero.subtitulo}
-        </motion.p>
-
-        <motion.button
-          onClick={onStart}
-          initial={{ opacity: 0, y: 14 }}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9, duration: 0.7 }}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.98 }}
-          className="mt-3 inline-flex items-center gap-2 rounded-full bg-[var(--color-almo-cream)] px-8 py-3.5 font-sans text-sm font-600 uppercase tracking-[0.18em] text-[var(--color-almo-ink)] shadow-lg transition"
+          transition={{ delay: 0.72, duration: 0.8 }}
+          className="flex max-w-sm flex-col items-start gap-5 border-l border-[var(--color-almo-cream)]/45 pl-5 md:mb-3"
         >
-          {hero.boton}
-        </motion.button>
+          <p className="font-sans text-xs font-600 uppercase tracking-[0.22em] text-[var(--color-almo-cream)]">
+            {hero.dedicatoria}
+          </p>
+          <p className="text-pretty font-display text-xl italic leading-snug text-[var(--color-almo-cream)] sm:text-2xl">
+            “{hero.subtitulo}”
+          </p>
+          <motion.button
+            onClick={onStart}
+            whileHover={{ x: 3 }}
+            whileTap={{ scale: 0.98 }}
+            className="inline-flex min-h-12 items-center bg-[var(--color-almo-cream)] px-6 py-3 font-sans text-xs font-600 uppercase tracking-[0.18em] text-[var(--color-almo-ink)] shadow-xl"
+          >
+            {hero.boton}
+          </motion.button>
+        </motion.div>
       </div>
 
       <motion.div
         animate={{ y: [0, 8, 0] }}
         transition={{ repeat: Number.POSITIVE_INFINITY, duration: 2 }}
-        className="absolute bottom-6 z-10 text-[var(--color-almo-cream)]/70"
+        className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 text-[var(--color-almo-cream)]/70"
       >
         <ChevronDown className="size-6" />
       </motion.div>
