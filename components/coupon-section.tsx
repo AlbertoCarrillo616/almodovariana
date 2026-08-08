@@ -73,7 +73,7 @@ export function CouponSection() {
                 Vale de regalo
               </span>
               <span className="font-sans text-[10px] uppercase tracking-[0.25em]">
-                Edicion unica
+                Edición única
               </span>
             </div>
 
@@ -96,7 +96,7 @@ export function CouponSection() {
               {/* Codigo troquelado */}
               <div className="mt-7 border-y border-dashed border-[var(--color-almo-ink)]/30 py-5">
                 <p className="font-sans text-[10px] uppercase tracking-[0.3em] text-[var(--color-almo-ink)]/50">
-                  Codigo
+                  Código
                 </p>
                 <p className="mt-1 font-display text-3xl tracking-[0.15em] text-[var(--color-almo-ink)]">
                   {cupon.codigo}
