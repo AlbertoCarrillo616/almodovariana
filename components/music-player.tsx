@@ -1,6 +1,6 @@
 "use client"
 
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react"
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import { content } from "@/lib/content"
 
@@ -9,12 +9,12 @@ export type MusicPlayerHandle = {
 }
 
 export const MusicPlayer = forwardRef<MusicPlayerHandle>(function MusicPlayer(_, ref) {
-  const { titulo, artista, archivo, volumen } = content.cancion
+  const { titulo, artista, archivo, volumen, reproduccionAutomatica } = content.cancion
   const audioRef = useRef<HTMLAudioElement>(null)
   const [playing, setPlaying] = useState(false)
   const [needsManualStart, setNeedsManualStart] = useState(false)
 
-  const play = async () => {
+  const play = useCallback(async () => {
     const audio = audioRef.current
     if (!audio) return
 
@@ -26,9 +26,9 @@ export const MusicPlayer = forwardRef<MusicPlayerHandle>(function MusicPlayer(_,
       setPlaying(false)
       setNeedsManualStart(true)
     }
-  }
+  }, [volumen])
 
-  useImperativeHandle(ref, () => ({ playFromGesture: play }))
+  useImperativeHandle(ref, () => ({ playFromGesture: play }), [play])
 
   useEffect(() => {
     const audio = audioRef.current
@@ -39,11 +39,13 @@ export const MusicPlayer = forwardRef<MusicPlayerHandle>(function MusicPlayer(_,
     audio.addEventListener("play", handlePlay)
     audio.addEventListener("pause", handlePause)
 
+    if (reproduccionAutomatica) void play()
+
     return () => {
       audio.removeEventListener("play", handlePlay)
       audio.removeEventListener("pause", handlePause)
     }
-  }, [])
+  }, [play, reproduccionAutomatica])
 
   const toggle = () => {
     const audio = audioRef.current
@@ -57,7 +59,8 @@ export const MusicPlayer = forwardRef<MusicPlayerHandle>(function MusicPlayer(_,
       <audio
         ref={audioRef}
         src={archivo}
-        preload="metadata"
+        preload="auto"
+        autoPlay={reproduccionAutomatica}
         loop
         playsInline
         aria-label={`${titulo}, ${artista}`}
