@@ -93,5 +93,6 @@ export const content = {
     artista: "Guitarra clásica",
     archivo: "/audio/Odeon.mp3",
     volumen: 0.48,
+    reproduccionAutomatica: true,
   },
 }
