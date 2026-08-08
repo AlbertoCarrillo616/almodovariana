@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useRef } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Pause, Play } from "lucide-react"
 import { content } from "@/lib/content"
@@ -12,17 +13,52 @@ export function MusicPlayer({
   onToggle: () => void
 }) {
   const { titulo, artista, youtubeId } = content.cancion
+  const iframeRef = useRef<HTMLIFrameElement>(null)
+  const startedRef = useRef(false)
+
+  // Envia comandos al reproductor de YouTube via postMessage (IFrame API).
+  const command = (func: "playVideo" | "pauseVideo") => {
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: "command", func, args: [] }),
+      "*",
+    )
+  }
+
+  // Play / pausa reales sobre el mismo iframe (sin recargar la cancion).
+  useEffect(() => {
+    if (active) startedRef.current = true
+    if (!startedRef.current) return
+    // Pequeño margen para que el iframe termine de cargar la primera vez.
+    const t = setTimeout(() => command(active ? "playVideo" : "pauseVideo"), 250)
+    return () => clearTimeout(t)
+  }, [active])
 
   return (
     <>
-      {/* Reproductor invisible: solo se monta tras el gesto del usuario
-          (al pulsar "Entrar a la pelicula" o abrir la carta), asi cumple
-          las politicas de autoplay de iPhone / Safari. */}
-      {active && (
-        <div className="sr-only" aria-hidden="true">
+      {/* Reproductor de YouTube: se monta al primer gesto del usuario
+          (pulsar "Entrar a la pelicula" o abrir la carta). Se mantiene con
+          tamaño real pero fuera de vista para que el navegador permita el
+          autoplay con sonido (los iframes de tamaño 0 son bloqueados). */}
+      {(active || startedRef.current) && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: "fixed",
+            bottom: 0,
+            left: 0,
+            width: 1,
+            height: 1,
+            overflow: "hidden",
+            opacity: 0,
+            pointerEvents: "none",
+          }}
+        >
           <iframe
+            ref={iframeRef}
             title={`${titulo} - ${artista}`}
-            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1`}
+            width={320}
+            height={180}
+            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?enablejsapi=1&autoplay=1&loop=1&playlist=${youtubeId}&rel=0&playsinline=1&controls=0`}
             allow="autoplay; encrypted-media"
           />
         </div>
@@ -55,11 +91,7 @@ export function MusicPlayer({
                 <motion.span
                   key={i}
                   className="w-0.5 rounded-full bg-[var(--color-almo-yellow)]"
-                  animate={
-                    active
-                      ? { height: [4, 12, 6, 14, 4] }
-                      : { height: 4 }
-                  }
+                  animate={active ? { height: [4, 12, 6, 14, 4] } : { height: 4 }}
                   transition={
                     active
                       ? {
@@ -74,7 +106,7 @@ export function MusicPlayer({
             </span>
             <AnimatePresence>
               <motion.span className="max-w-[38vw] truncate font-sans text-xs tracking-wide">
-                {titulo}
+                {active ? titulo : "Poner música"}
               </motion.span>
             </AnimatePresence>
           </span>
