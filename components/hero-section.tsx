@@ -5,58 +5,85 @@ import { ChevronDown } from "lucide-react"
 import { content } from "@/lib/content"
 
 export function HeroSection({ onStart }: { onStart: () => void }) {
+  const { hero } = content
+
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[var(--color-almo-red)] px-4 py-20 text-center text-[var(--color-almo-cream)]">
-      {/* bloques de color estilo cartel de cine */}
-      <div className="pointer-events-none absolute left-0 top-0 h-40 w-40 bg-[var(--color-almo-yellow)] md:h-64 md:w-64" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-40 w-40 bg-[var(--color-almo-blue)] md:h-64 md:w-64" />
-      <div className="pointer-events-none absolute right-10 top-10 h-20 w-20 rounded-full bg-[var(--color-almo-pink)] md:h-28 md:w-28" />
-      <div className="pointer-events-none absolute bottom-16 left-8 h-16 w-16 rounded-full bg-[var(--color-almo-green)] md:h-24 md:w-24" />
+    <section className="film-grain relative flex min-h-screen-safe flex-col items-center justify-center overflow-hidden bg-[var(--color-almo-red)] px-safe pt-safe pb-safe text-[var(--color-almo-cream)]">
+      {/* Campos de color cinematograficos, suaves (no comic) */}
+      <div className="pointer-events-none absolute -left-24 -top-24 h-[42vmin] w-[42vmin] rounded-full bg-[var(--color-almo-pink)] opacity-70 blur-[2px]" />
+      <div className="pointer-events-none absolute -bottom-28 -right-20 h-[46vmin] w-[46vmin] rounded-full bg-[var(--color-almo-blue)] opacity-70 blur-[2px]" />
+      <div className="pointer-events-none absolute right-[12%] top-[14%] h-[14vmin] w-[14vmin] rounded-full bg-[var(--color-almo-yellow)] opacity-80" />
 
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-        className="relative z-10 flex flex-col items-center gap-6"
-      >
-        <span className="rounded-full border-2 border-[var(--color-almo-cream)] px-5 py-1.5 font-display text-xs uppercase tracking-[0.3em]">
-          Una historia en technicolor
-        </span>
+      {/* Marco tipo cartel */}
+      <div className="pointer-events-none absolute inset-3 rounded-[2px] border border-[var(--color-almo-cream)]/35 md:inset-6" />
 
-        <h1 className="text-balance font-display text-5xl uppercase leading-[0.95] drop-shadow-[4px_4px_0_var(--color-almo-ink)] sm:text-7xl md:text-8xl">
-          Feliz
-          <br />
-          Cumpleaños
-        </h1>
+      <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
+        <motion.span
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="letter-spacing-cine font-sans text-[10px] font-500 uppercase text-[var(--color-almo-yellow)] sm:text-xs"
+        >
+          {hero.etiqueta}
+        </motion.span>
 
-        <div className="rounded-2xl border-4 border-[var(--color-almo-ink)] bg-[var(--color-almo-yellow)] px-6 py-3 text-[var(--color-almo-ink)] shadow-[6px_6px_0_0_var(--color-almo-ink)]">
-          <p className="font-display text-3xl uppercase tracking-wide md:text-5xl">
-            {content.nombre}
-          </p>
-        </div>
+        <motion.h1
+          initial="hidden"
+          animate="show"
+          variants={{
+            hidden: {},
+            show: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
+          }}
+          className="font-display leading-[0.92]"
+        >
+          <motion.span
+            variants={{
+              hidden: { opacity: 0, y: 26 },
+              show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
+            }}
+            className="block text-balance text-4xl uppercase tracking-tight sm:text-6xl md:text-7xl"
+          >
+            {hero.tituloLinea1}
+          </motion.span>
+          <motion.span
+            variants={{
+              hidden: { opacity: 0, y: 26 },
+              show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
+            }}
+            className="mt-1 block text-balance text-5xl italic text-[var(--color-almo-yellow)] sm:text-7xl md:text-8xl"
+          >
+            {hero.tituloLinea2}
+          </motion.span>
+        </motion.h1>
 
-        <p className="max-w-md text-pretty text-lg leading-relaxed opacity-95">
-          Con todo el color, la pasión y el drama del cine de Pedro Almodóvar,
-          te preparé una pequeña sorpresa.
-        </p>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.7, duration: 0.9 }}
+          className="max-w-md text-pretty font-sans text-base font-300 leading-relaxed text-[var(--color-almo-cream)]/90 sm:text-lg"
+        >
+          {hero.subtitulo}
+        </motion.p>
 
         <motion.button
           onClick={onStart}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.96 }}
-          className="mt-2 flex items-center gap-2 rounded-full border-4 border-[var(--color-almo-ink)] bg-[var(--color-almo-pink)] px-8 py-4 font-display text-lg uppercase tracking-wide text-[var(--color-almo-cream)] shadow-[6px_6px_0_0_var(--color-almo-ink)]"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.9, duration: 0.7 }}
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.98 }}
+          className="mt-3 inline-flex items-center gap-2 rounded-full bg-[var(--color-almo-cream)] px-8 py-3.5 font-sans text-sm font-600 uppercase tracking-[0.18em] text-[var(--color-almo-ink)] shadow-lg transition"
         >
-          Empezar la película
-          <ChevronDown className="size-5" />
+          {hero.boton}
         </motion.button>
-      </motion.div>
+      </div>
 
       <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Number.POSITIVE_INFINITY, duration: 1.6 }}
-        className="absolute bottom-6 z-10"
+        animate={{ y: [0, 8, 0] }}
+        transition={{ repeat: Number.POSITIVE_INFINITY, duration: 2 }}
+        className="absolute bottom-6 z-10 text-[var(--color-almo-cream)]/70"
       >
-        <ChevronDown className="size-8" />
+        <ChevronDown className="size-6" />
       </motion.div>
     </section>
   )

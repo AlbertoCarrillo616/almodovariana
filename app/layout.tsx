@@ -1,29 +1,33 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Archivo_Black, Poppins } from 'next/font/google'
+import { DM_Serif_Display, Jost } from 'next/font/google'
 import './globals.css'
 
-const poppins = Poppins({
+const jost = Jost({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-poppins',
+  weight: ['300', '400', '500', '600'],
+  variable: '--font-jost',
 })
 
-const archivoBlack = Archivo_Black({
+const dmSerif = DM_Serif_Display({
   subsets: ['latin'],
   weight: '400',
-  variable: '--font-archivo-black',
+  style: ['normal', 'italic'],
+  variable: '--font-dm-serif',
 })
 
 export const metadata: Metadata = {
-  title: '¡Feliz Cumpleaños, Laura Arias!',
+  title: 'Una pelicula hecha con amor',
   description:
-    'Una sorpresa de cumpleaños con toda la pasión y el color del cine de Pedro Almodóvar.',
+    'Feliz cumpleanos a la mejor mujer. Una experiencia cinematografica inspirada en el universo de Pedro Almodovar.',
   generator: 'v0.app',
 }
 
 export const viewport: Viewport = {
-  themeColor: '#d81e2e',
+  themeColor: '#8a1420',
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
 }
 
 export default function RootLayout({
@@ -32,8 +36,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={`${poppins.variable} ${archivoBlack.variable}`}>
-      <body className="font-sans antialiased bg-[var(--color-almo-red)]">
+    <html lang="es" className={`${jost.variable} ${dmSerif.variable}`}>
+      <body className="font-sans antialiased bg-[var(--color-almo-ink)] text-[var(--color-almo-cream)]">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
